@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+ "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+
+    <!-- Restrictions: максимум того, что работает без надзора -->
+    <dict>
+      <key>PayloadType</key>            <string>com.apple.applicationaccess</string>
+      <key>PayloadIdentifier</key>      <string>com.unico.MemoryCleaner.gamemax.restrictions</string>
+      <key>PayloadUUID</key>            <string>D4E5F6A7-B8C9-4D3E-9F5A-6B7C8D9E0F1A</string>
+      <key>PayloadVersion</key>         <integer>1</integer>
+      <key>PayloadDisplayName</key>     <string>Game Max Performance Shield</string>
+      <key>PayloadDescription</key>     <string>Отключение телеметрии, рекламы, Siri, Handoff и фоновой сетевой активности</string>
+
+      <!-- Телеметрия и реклама -->
+      <key>allowDiagnosticSubmission</key>             <false/>
+      <key>allowApplePersonalizedAdvertising</key>     <false/>
+      <key>forceLimitAdTracking</key>                  <true/>
+
+      <!-- Siri и ИИ -->
+      <key>allowAssistant</key>                        <false/>
+      <key>allowAssistantWhileLocked</key>             <false/>
+      <key>allowExternalIntelligenceIntegrations</key> <false/>
+      <key>allowExternalIntelligenceIntegrationsSignIn</key> <false/>
+
+      <!-- Фоновая активность и сеть -->
+      <key>allowActivityContinuation</key>             <false/>
+      <key>allowGlobalBackgroundFetchWhenRoaming</key> <false/>
+      <key>forceOnDeviceOnlyDictation</key>            <true/>
+      <key>forceOnDeviceOnlyTranslation</key>          <true/>
+      <key>allowAutomaticSyncWhileRoaming</key>        <false/>
+      <key>allowAppClips</key>                         <false/>
+      <key>allowUntrustedTLSPrompt</key>               <false/>
+    </dict>
+
+    <!-- Cloudflare DoH: потенциально ниже пинг -->
+    <dict>
+      <key>PayloadType</key>            <string>com.apple.dnsSettings.managed</string>
+      <key>PayloadIdentifier</key>      <string>com.unico.MemoryCleaner.gamemax.dns.cloudflare</string>
+      <key>PayloadUUID</key>            <string>E5F6A7B8-C9D0-4E4F-AF6B-7C8D9E0F1A2B</string>
+      <key>PayloadVersion</key>         <integer>1</integer>
+      <key>PayloadDisplayName</key>     <string>Cloudflare DNS (Game)</string>
+      <key>PayloadDescription</key>     <string>DNS-over-HTTPS Cloudflare для стабильного пинга</string>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key>   <string>HTTPS</string>
+        <key>ServerURL</key>     <string>https://cloudflare-dns.com/dns-query</string>
+        <key>ServerAddresses</key>
+        <array>
+          <string>1.1.1.1</string>
+          <string>1.0.0.1</string>
+          <string>2606:4700:4700::1111</string>
+          <string>2606:4700:4700::1001</string>
+        </array>
+      </dict>
+    </dict>
+
+  </array>
+
+  <key>PayloadType</key>            <string>Configuration</string>
+  <key>PayloadIdentifier</key>      <string>com.unico.MemoryCleaner.gamemax.profile</string>
+  <key>PayloadUUID</key>            <string>F6A7B8C9-D0E1-4F5A-B06C-8D9E0F1A2B3C</string>
+  <key>PayloadVersion</key>         <integer>1</integer>
+  <key>PayloadDisplayName</key>     <string>IOStun Game Max</string>
+  <key>PayloadDescription</key>     <string>Максимальный профиль для PUBG Mobile: телеметрия, реклама, Siri, Handoff, фоновая сеть</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+</dict>
+</plist>
